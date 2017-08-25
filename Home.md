@@ -7,3 +7,4 @@
 * [Part 5](Playing-with-Finite-Volumes-in-dune-gdt,-part-5)
 * [Part 6](Playing-with-Finite-Volumes-in-dune-gdt,-part-6)
 * [Part 7](Playing-with-Finite-Volumes-in-dune-gdt,-part-7)
+* [Part 8](Playing-with-Finite-Volumes-in-dune-gdt,-part-8)
