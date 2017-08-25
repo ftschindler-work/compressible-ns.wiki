@@ -60,4 +60,6 @@ Coming from [part 6](Playing-with-Finite-Volumes-in-dune-gdt,-part-6), the next 
 }
 ```
 
-This is the point, where we really take a hit: running this local operator takes 2m8s...
+This is the point where we really take a hit: running this local operator takes 02m8s...
+
+More in [part 8]().
