@@ -10,7 +10,7 @@ void apply(const ConstDiscreteFunction<SpaceType, VectorType>& source,
       entity.geometry().volume()
       * std::pow(local_range.basis().evaluate(ReferenceElements<D, d>::general(entity.type()).position(0, 0))[0], 2);
   const auto u_inside = source.local_discrete_function(entity);
-  for (auto&& intersection : Dune::intersections(s_.grid_layer(), entity)) {
+  for (auto&& intersection : Dune::intersections(grid_layer_, entity)) {
     if (intersection.neighbor()) {
       const auto neighbor = intersection.outside();
       const auto u_outside = source.local_discrete_function(neighbor);
