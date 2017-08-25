@@ -8,8 +8,8 @@ To summarize the previous parts. We've had:
 * [variant 6](Playing-with-Finite-Volumes-in-dune-gdt,-part-6): the same as _variant 5_, but using quadratures to allow for arbitrary order bases
 * [variant 7](Playing-with-Finite-Volumes-in-dune-gdt,-part-7): the same as _variant 6_, but allowing for arbitrary bases (more than 1 basis function)
 * [variant 8](Playing-with-Finite-Volumes-in-dune-gdt,-part-8): the same as _variant 7_, but computing the volume integral
-* [variant 9a](Playing-with-Finite-Volumes-in-dune-gdt,-part-9): using a P0 DG space
-* [variant 9b](Playing-with-Finite-Volumes-in-dune-gdt,-part-9): using a P1 DG space
+* [variant 9a](Playing-with-Finite-Volumes-in-dune-gdt,-part-9): the same as _variant 8_, but using a P0 DG space
+* [variant 9b](Playing-with-Finite-Volumes-in-dune-gdt,-part-9): the same as _variant 8_, but using a P1 DG space
 
 The runtimes for the small grid (4096 entities) are:
 
