@@ -1,4 +1,4 @@
-The first thing to do is to turn this ad-hoc implementation into a proper dune-gdt operator. Leaving out the boring details (hence the `...`), I implemented the following `AdvectionFvOperator`
+Coming from [part 1](Playing-with-Finite-Volumes-in-dune-gdt,-part-1), the first thing to do is to turn this ad-hoc implementation into a proper dune-gdt operator. Leaving out the boring details (hence the `...`), I implemented the following `AdvectionFvOperator`
 
 ```cpp
 template <class DF, class GL = typename DF::SpaceType::GridLayerType>
@@ -73,4 +73,4 @@ private:
 
 I removed all checks so you can see that we really to the same here as in the ad-hoc implementation from [part 1](Playing-with-Finite-Volumes-in-dune-gdt,-part-1).
 
-Running the test with this operator takes 49s. So we loose a bit compared to the ad-hoc implementation, but profit from the local operator, see (part 3)[Editing Playing with Finite Volumes in dune gdt, part 2].
+Running the test with this operator takes 49s. So we loose a bit compared to the ad-hoc implementation, but profit from the local operator, see [part 3](Playing-with-Finite-Volumes-in-dune-gdt,-part-3).
