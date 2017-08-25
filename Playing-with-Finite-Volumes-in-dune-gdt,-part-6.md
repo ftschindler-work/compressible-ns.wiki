@@ -49,3 +49,5 @@ void apply(const ConstDiscreteFunction<SpaceType, VectorType>& source,
 ```
 
 Since we still use the FV space here, this operator is equvalent to the one from [part 5](Playing-with-Finite-Volumes-in-dune-gdt,-part-5), and we only measure the overhead induced by calling the quadrature. Running this operator took 45s, so we really take a hit here when using a generic operator for a simple FV space.
+
+More in [part 7](Playing-with-Finite-Volumes-in-dune-gdt,-part-7).
