@@ -1,4 +1,4 @@
-Coming from [part 4](), the next step is now to evaluate the basis and the local functions, instead of taking the DoF entries directly. This will allow us to use arbitrary discrete function spaces of polynomial order 0 in the operator. I thus changed the `apply` method of the `LocalAdvectionDgOperator` accordingly (again all checks removed here for clarity):
+Coming from [part 4](Playing-with-Finite-Volumes-in-dune-gdt,-part-4), the next step is now to evaluate the basis and the local functions, instead of taking the DoF entries directly. This will allow us to use arbitrary discrete function spaces of polynomial order 0 in the operator. I thus changed the `apply` method of the `LocalAdvectionDgOperator` accordingly (again all checks removed here for clarity):
 
 ```cpp
 template <class VectorType>
