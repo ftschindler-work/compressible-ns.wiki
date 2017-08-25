@@ -31,7 +31,21 @@ private:
 };
 ```
 
-As you can see, we simply instantiate a `LocalizableOperatorBase` (which is in particular a [grid walker from dune-xt-grid](https://github.com/dune-community/dune-xt-grid/blob/master/dune/xt/grid/walker.hh)) and add the local operator to be applied on every inner and periodic intersection. This only makes sense since we use the periodic grid view, otherwise we would need to treat other boundary types as well. The interesting stuff then happens in the local operator:
+As you can see, we simply instantiate a `LocalizableOperatorBase` (which is in particular a [grid walker from dune-xt-grid](https://github.com/dune-community/dune-xt-grid/blob/master/dune/xt/grid/walker.hh)) and add the local operator to be applied on every inner and periodic intersection. This only makes sense since we use the periodic grid view, otherwise we would need to treat other boundary types as well. In the `main` we use this operator by changing (note that the numerical flux is not hardcoded any more):
+
+```cpp
+using OpType = GDT::AdvectionFvOperator<DF>;
+auto upwinding = [](const auto& f, const auto& u, const auto& v, const auto& n) {
+  const auto df = f.partial_u({}, (u + v) / 2.);
+  if ((df[0] * n) > 0)
+    return f.evaluate({}, u) * n;
+  else
+    return f.evaluate({}, v) * n;
+};
+OpType advec_op(periodic_leaf_layer, burgers, upwinding);
+```
+
+The interesting stuff then happens in the local operator:
 
 ```cpp
 template <class SpaceType>
@@ -71,6 +85,6 @@ private:
 };
 ```
 
-I removed all checks so you can see that we really to the same here as in the ad-hoc implementation from [part 1](Playing-with-Finite-Volumes-in-dune-gdt,-part-1). However, this oeprator is now implemented as a local coupling operator, acting on intersections. The logic to iterate over the intersections is now hidden in the grid walker, and quite some additional function calls are involved.
+I removed all checks so you can see that we really to the same here as in the ad-hoc implementation from [part 1](Playing-with-Finite-Volumes-in-dune-gdt,-part-1). However, this operator is now implemented as a local coupling operator, acting on intersections. The logic to iterate over the intersections is now hidden in the grid walker, and quite some additional function calls are involved.
 
 Running the test with this operator takes 49s. So we loose quite a bit compared to the ad-hoc implementation, but we may profit from the local operator, see [part 3](Playing-with-Finite-Volumes-in-dune-gdt,-part-3).
