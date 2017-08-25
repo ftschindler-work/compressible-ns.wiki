@@ -1,0 +1,74 @@
+The first thing to do is to turn this ad-hoc implementation into a proper dune-gdt operator. Leaving out the boring details (hence the `...`), I implemented the following `AdvectionFvOperator`
+
+```cpp
+template <class DF, class GL = typename DF::SpaceType::GridLayerType>
+class AdvectionFvOperator : public OperatorInterface<internal::AdvectionFvOperatorTraits<DF, GL>>
+{
+...
+public:
+...
+  AdvectionFvOperator(const GL& grid_layer,
+                      const FluxType& flux,
+                      NumericalCouplingFluxType numerical_coupling_flux)
+    : grid_layer_(grid_layer)
+    , local_coupling_operator_(flux, numerical_coupling_flux)
+  {
+  }
+
+  void apply(const DF& source, DF& range, const Dune::XT::Common::Parameter& /*param*/ = {}) const
+  {
+    range.vector() *= 0.;
+    LocalizableOperatorBase<GL, DF, DF> walker(grid_layer_, source, range);
+    walker.append(local_coupling_operator_, new XT::Grid::ApplyOn::InnerIntersections<GL>());
+    walker.append(local_coupling_operator_, new XT::Grid::ApplyOn::PeriodicIntersections<GL>());
+    walker.walk();
+  }
+
+...
+
+private:
+  const LocalAdvectionFvInnerOperator<SpaceType> local_coupling_operator_;
+};
+```
+
+As you can see, we simply instantiate a `LocalizableOperatorBase` (which is in particular a [grid walker from dune-xt-grid](https://github.com/dune-community/dune-xt-grid/blob/master/dune/xt/grid/walker.hh)) and add the local operator to be applied on every inner and periodic intersection. This only makes sense since we use the periodic grid view, otherwise we would need to treat other boundary types as well. The interesting stuff then happens in the local operator:
+
+```cpp
+template <class SpaceType>
+class LocalAdvectionFvInnerOperator
+    : public LocalCouplingOperatorInterface<internal::LocalAdvectionFvInnerOperatorTraits<SpaceType>>
+{
+...
+public:
+...
+
+  LocalAdvectionFvInnerOperator(const FluxType& flux, NumericalFluxType numerical_flux)
+    : flux_(flux)
+    , numerical_flux_(numerical_flux)
+  {
+  }
+
+  template <class VectorType, class I>
+  void apply(const ConstDiscreteFunction<SpaceType, VectorType>& source,
+             const I& intersection,
+             LocalDiscreteFunction<SpaceType, VectorType>& local_range_entity,
+             LocalDiscreteFunction<SpaceType, VectorType>& local_range_neighbor) const
+  {
+    const auto& entity = local_range_entity.entity();
+    const auto& neighbor = local_range_neighbor.entity();
+    const auto normal = intersection.centerUnitOuterNormal();
+    const auto u_inside = source.local_discrete_function(entity);
+    const auto u_outside = source.local_discrete_function(neighbor);
+    const auto g =
+        numerical_flux_(*flux_.local_function(entity), u_inside->vector().get(0), u_outside->vector().get(0), normal);
+    const auto h = local_range_entity.entity().geometry().volume();
+    local_range_entity.vector().add(0, (g * intersection.geometry().volume()) / h);
+  }
+
+private:
+  const FluxType& flux_;
+  const NumericalFluxType numerical_flux_;
+};
+```
+
+I removed all checks so you can see that we really to the same here as in the ad-hoc implementation from [part 1](fv_part_1).
