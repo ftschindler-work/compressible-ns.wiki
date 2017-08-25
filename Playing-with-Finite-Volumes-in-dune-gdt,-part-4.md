@@ -1,4 +1,4 @@
-Coming from [part 3](Playing-with-Finite-Volumes-in-dune-gdt,-part-3), I would like to make the operator a bit more general: it currently presumes that the local basis evalautes to 1 (which allows us to just use the entries of the DoF vectors). However, a different kind of discrete function space (say a zero order discontinuous Galerkin) might have a single constant basis function with a different value: in general, we need to evaluate the local fucntions (instead of taking the DoF entries) and we need to devide by the local mass matrix of the basis (not simple the volume of the entity).
+Coming from [part 3](Playing-with-Finite-Volumes-in-dune-gdt,-part-3), I would like to make the operator a bit more general: it currently presumes that the local basis evalautes to 1 (which allows us to just use the entries of the DoF vectors). However, a different kind of discrete function space (say a zero order discontinuous Galerkin) might have a single constant basis function with a different value: in general, we need to evaluate the local functions (instead of taking the DoF entries) and we need to devide by the local mass matrix of the basis (not simple the volume of the entity, `h`).
 
 The latter requires that we implement the operator as a volume operator (acting on entities) as opposed to a coupling operator (acting on intersections): we need to consider the integrals on all intersections and then divide by a volume integral we compute on the entity. Since we are going into the direction of a DG operator here, I started to implement
 
@@ -74,4 +74,4 @@ private:
 };
 ```
 
-33s
+This is now exactly the same as the ad-hoc implementation from the beginning, but wrapped into a dune-gdt operator. Runnin the example took 33s (don't ask me why). More in [part 5]().
