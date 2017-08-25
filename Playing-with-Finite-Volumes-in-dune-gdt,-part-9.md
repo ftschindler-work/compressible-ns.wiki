@@ -9,3 +9,5 @@ using S = DuneFemDgSpaceWrapper<GL, 0, R, r>;
 ```
 
 Using this DG space, running the test takes 2m22s. Using a P1 DG space takes 3ms17.
+
+The summary in [part 10](Playing-with-Finite-Volumes-in-dune-gdt,-part-10).
