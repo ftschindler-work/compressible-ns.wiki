@@ -26,4 +26,4 @@ void apply(const ConstDiscreteFunction<SpaceType, VectorType>& source,
 }
 ```
 
-Using this generic operator takes 39s, as opposed to 33s. More in [part 6]().
+Using this generic operator takes 39s, as opposed to 33s. More in [part 6](Playing-with-Finite-Volumes-in-dune-gdt,-part-6).
