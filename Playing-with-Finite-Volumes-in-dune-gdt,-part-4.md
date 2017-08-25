@@ -81,4 +81,4 @@ private:
 };
 ```
 
-This is now exactly the same as the ad-hoc implementation from the beginning, but wrapped into a dune-gdt operator. Runnin the example took 33s (don't ask me why). More in [part 5]().
+This is now exactly the same as the ad-hoc implementation from the beginning, but wrapped into a dune-gdt operator. Runnin the example took 33s (don't ask me why). More in [part 5](Playing-with-Finite-Volumes-in-dune-gdt,-part-5).
