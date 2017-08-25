@@ -1282,3 +1282,5 @@ space has 4096 DoFs
 ```
 
 The main point to take away is the total runtime of roughly 52s.
+
+[Part 2](Playing-with-Finite-Volumes-in-dune-gdt,-part-2)
