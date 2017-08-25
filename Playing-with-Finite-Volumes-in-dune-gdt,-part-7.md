@@ -12,7 +12,7 @@ Coming from [part 6](Playing-with-Finite-Volumes-in-dune-gdt,-part-6), the next 
     const auto local_flux = flux_.local_function(entity);
     XT::LA::CommonDenseMatrix<R> local_mass_matrix(basis.size(), basis.size(), 0.);
     XT::LA::CommonDenseVector<R> local_advection_op(basis.size(), 0.);
-    const auto volume_integrand_order = std::max(ssize_t(0), ssize_t(basis.order()) - 1);
+    const auto volume_integrand_order = 2 * basis.order();
     // loop over all quadrature points
     for (const auto& quadrature_point :
          QuadratureRules<D, d>::rule(entity.type(), boost::numeric_cast<int>(volume_integrand_order))) {
