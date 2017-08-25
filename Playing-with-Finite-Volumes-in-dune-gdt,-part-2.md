@@ -71,4 +71,6 @@ private:
 };
 ```
 
-I removed all checks so you can see that we really to the same here as in the ad-hoc implementation from [part 1](fv_part_1).
+I removed all checks so you can see that we really to the same here as in the ad-hoc implementation from [part 1](Playing-with-Finite-Volumes-in-dune-gdt,-part-1).
+
+Running the test with this operator takes 55s. So we loose 3s compared to the ad-hoc implementation, but profit from the local operator, see (part 3)[].
