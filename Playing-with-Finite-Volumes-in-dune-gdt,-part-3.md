@@ -21,4 +21,4 @@ and tell the grid walker in `AdvectionFvOperator` to apply the operator only onc
   }
 ```
 
-We already benefit from using the grid walker (apart from others like multithreading support) . Running the test with this operator takes 33s.
+We thus already benefit from using the grid walker (apart from other benefits like multithreading support, which was not enabled here): running the test with this operator takes 33s.
