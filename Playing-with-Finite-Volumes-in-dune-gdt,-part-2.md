@@ -71,6 +71,6 @@ private:
 };
 ```
 
-I removed all checks so you can see that we really to the same here as in the ad-hoc implementation from [part 1](Playing-with-Finite-Volumes-in-dune-gdt,-part-1).
+I removed all checks so you can see that we really to the same here as in the ad-hoc implementation from [part 1](Playing-with-Finite-Volumes-in-dune-gdt,-part-1). However, this oeprator is now implemented as a local coupling operator, acting on intersections. The logic to iterate over the intersections is now hidden in the grid walker, and quite some additional function calls are involved.
 
-Running the test with this operator takes 49s. So we loose a bit compared to the ad-hoc implementation, but profit from the local operator, see [part 3](Playing-with-Finite-Volumes-in-dune-gdt,-part-3).
+Running the test with this operator takes 49s. So we loose quite a bit compared to the ad-hoc implementation, but we may profit from the local operator, see [part 3](Playing-with-Finite-Volumes-in-dune-gdt,-part-3).
