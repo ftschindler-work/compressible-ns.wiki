@@ -1,4 +1,4 @@
-Coming from (part 2)[Playing-with-Finite-Volumes-in-dune-gdt,-part-2], we are now in the position to use the capabilities of the local operator and the grid walker. In particular we can visit each itnersection only once and reuse the computed numerical flux (due to its conservation principle) to same some computations. Therefore we merely have to add a single line to the `LocalAdvectionFvInnerOperator` (the last one in this snippet):
+Coming from [part 2](Playing-with-Finite-Volumes-in-dune-gdt,-part-2), we are now in the position to use the capabilities of the local operator and the grid walker. In particular we can visit each itnersection only once and reuse the computed numerical flux (due to its conservation principle) to same some computations. Therefore we merely have to add a single line to the `LocalAdvectionFvInnerOperator` (the last one in this snippet):
 
 ```cpp
     const auto g =
