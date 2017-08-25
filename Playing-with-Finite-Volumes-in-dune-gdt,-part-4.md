@@ -31,7 +31,14 @@ private:
 };
 ```
 
-and the corresponding local operator
+used it in the `main` by
+
+```cpp
+//  using OpType = GDT::AdvectionFvOperator<DF>;
+using OpType = GDT::AdvectionDgOperator<DF>;
+```
+
+and implemented the corresponding local operator
 
 ```cpp
 template <class SpaceType, class GridLayerType = typename SpaceType::GridLayerType>
