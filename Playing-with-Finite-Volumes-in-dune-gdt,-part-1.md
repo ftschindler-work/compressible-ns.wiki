@@ -1,5 +1,3 @@
-# Playing with Finite Volumes in dune-gdt, part 1
-
 _As always, this is more a note to myself than anything else._
 
 Tobias added support for Finite Volume (FV) methods for hyperbolic problems to [dune-gdt](https://github.com/dune-community/dune-gdt) a while ago. Nevertheless, I wanted to really understand what it takes to implement FV methods (for my entertainment and in order to understand which building blocks should be provided by dune-gdt as a library).
